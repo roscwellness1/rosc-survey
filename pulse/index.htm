@@ -140,10 +140,37 @@ p.muted { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
     </div>
     <p class="muted">Your input is part of a longitudinal measurement of clinician well-being. The more often you check in, the more accurate the unit's picture.</p>
     <div class="actions">
-      <button class="btn" onclick="show('screen-salc')">Start check-in</button>
+      <button class="btn" onclick="show('screen-consent')">Start check-in</button>
     </div>
   </section>
+<!-- ===== INFORMED CONSENT ===== -->
+<section class="screen" id="screen-consent">
+  <div class="eyebrow">INFORMED CONSENT</div>
+  <h2>Your participation is voluntary.</h2>
+  <p class="muted">Before continuing, please review the following:</p>
 
+  <div class="note">
+    <p><strong>Purpose:</strong> ROSC Workforce Intelligence collects anonymous workforce feedback to understand clinician experiences and identify trends.</p>
+    <p><strong>Voluntary participation:</strong> Participation is your choice. You may stop at any time before submitting your check-in.</p>
+    <p><strong>Privacy:</strong> Responses are analyzed in aggregate. Reports suppress subgroup results with fewer than five respondents.</p>
+    <p><strong>Confidentiality:</strong> Your SALC answers generate a coded identifier and are not included in your check-in responses.</p>
+    <p><strong>Questions:</strong> You may contact the ROSC Workforce Intelligence team with questions about this check-in.</p>
+  </div>
+
+  <div class="field">
+    <label>
+      <input type="checkbox" id="consentAccepted">
+      I have read and understand the information above, and I voluntarily agree to participate.
+    </label>
+  </div>
+
+  <div id="consentError" class="error"></div>
+
+  <div class="actions">
+    <button class="btn" id="consentBtn" onclick="acceptConsent()">Accept & Continue</button>
+    <button class="btn secondary" onclick="show('screen-welcome')">Decline</button>
+  </div>
+</section>
   <!-- ===== SALC ID ===== -->
   <section class="screen" id="screen-salc">
     <div class="eyebrow">STEP 1 OF 4 · ANONYMOUS ID</div>
