@@ -545,25 +545,31 @@ function validateSalc() {
   return ok;
 }
 
+
 async function submitSALC() {
   if (!validateSalc()) return;
   const btn = document.getElementById('btn-salc-continue');
-  btn.disabled = true; btn.textContent = 'Linking…';
+  btn.disabled = true;
+  btn.textContent = 'Linking…';
+
   try {
     const data = await api('hash', 'POST', {
+      consentId: state.consentId,
       a1: document.getElementById('a1').value,
       a2: document.getElementById('a2').value,
       a3: document.getElementById('a3').value,
       a4: document.getElementById('a4').value,
       a5: document.getElementById('a5').value,
-      unit: '', role: '', shift: '',  // collected next screen
+      unit: '', role: '', shift: '',
     });
+
     state.hashid = data.hashid;
     state.checkincount = data.checkincount;
     state.averagepulsescore = data.averagepulsescore;
+
     if (data.promptdue) {
       const days = data.checkincount > 0 ? '14+ days' : '';
-      document.getElementById('prompt-text').textContent = 
+      document.getElementById('prompt-text').textContent =
         `It's been ${days} since your last check-in. Your input helps keep the unit's data accurate. Thank you for coming back.`;
       show('screen-prompt');
     } else {
@@ -572,7 +578,8 @@ async function submitSALC() {
   } catch (e) {
     error('We couldn\'t link your check-in.', e.message);
   } finally {
-    btn.disabled = false; btn.textContent = 'Continue';
+    btn.disabled = false;
+    btn.textContent = 'Continue';
   }
 }
 
