@@ -620,37 +620,51 @@ document.getElementById('opentext').addEventListener('input', e => {
 });
 
 // ---- Submit pulse ----
+
 async function submitPulse() {
   state.opentext = document.getElementById('opentext').value;
+
   const payload = {
-    unit: state.unit, role: state.role, shift: state.shift,
-    q1: state.answers.q1, q2: state.answers.q2, q3: state.answers.q3,
-    q4: state.answers.q4, q5: state.answers.q5,
+    consentId: state.consentId,
+    unit: state.unit,
+    role: state.role,
+    shift: state.shift,
+    q1: state.answers.q1,
+    q2: state.answers.q2,
+    q3: state.answers.q3,
+    q4: state.answers.q4,
+    q5: state.answers.q5,
     opentext: state.opentext,
   };
+
   if (state.token) {
-    payload.token = state.token;  // backend derives hashid from token
+    payload.token = state.token;
   } else {
     payload.hashid = state.hashid;
   }
+
   try {
     const data = await api('pulse', 'POST', payload);
+
     if (data.checkincount > 1) {
       document.getElementById('hist-count').textContent = data.checkincount;
-      document.getElementById('hist-avg').textContent = data.averagepulsescore != null ? data.averagepulsescore : '—';
+      document.getElementById('hist-avg').textContent =
+        data.averagepulsescore != null ? data.averagepulsescore : '—';
       document.getElementById('history-row').style.display = 'flex';
     }
+
     show('screen-confirm');
   } catch (e) {
-    // Race condition: user opened two tabs and submitted twice
     if (e.message === 'ALREADY_CHECKED_IN') {
-      document.getElementById('already-msg').textContent = 'This check-in was already recorded for the current period.';
+      document.getElementById('already-msg').textContent =
+        'This check-in was already recorded for the current period.';
       show('screen-already');
     } else {
       error('We couldn\'t save your check-in.', e.message);
     }
   }
 }
+
 
 // Auto-uppercase the letter fields
 ['a1', 'a4', 'a5'].forEach(id => {
