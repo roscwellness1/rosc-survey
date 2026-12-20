@@ -158,10 +158,12 @@ p.muted { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
   </div>
 
   <div class="field">
-    <label>
-      <input type="checkbox" id="consentAccepted" style="width:20px;height:20px;min-width:20px;display:inline-block;vertical-align:middle;accent-color:#c9a45c;">
-      I have read and understand the information above, and I voluntarily agree to participate.
-    </label>
+<div style="display:flex;align-items:center;gap:12px;cursor:pointer;">
+  <input type="checkbox" id="consentAccepted" style="width:22px;height:22px;min-width:22px;flex-shrink:0;cursor:pointer;appearance:auto;-webkit-appearance:checkbox;">
+  <label for="consentAccepted" style="cursor:pointer;margin:0;">
+    I have read and understand the information above, and I voluntarily agree to participate.
+  </label>
+</div>
   </div>
 
   <div id="consentError" class="error"></div>
