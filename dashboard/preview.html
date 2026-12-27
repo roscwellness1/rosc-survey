@@ -7,131 +7,233 @@
 <title>ROSC | Workforce Intelligence</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--black:#11110f;--gold:#c5a45b;--cream:#f4f0e7;--paper:#faf9f6;--muted:#89857d;--line:#e6e1d7;--green:#39785a;--red:#a64c43;--yellow:#b38a37}
+:root{--black:#11110f;--gold:#c5a45b;--cream:#f4f0e7;--paper:#faf9f6;--muted:#817d75;--line:#e6e1d7;--green:#39785a;--red:#a64c43;--yellow:#b38a37}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--black);font-family:'DM Sans',sans-serif}
-header{background:var(--black);color:white;padding:25px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
-.brand{font-family:'Playfair Display';font-size:30px;letter-spacing:3px;color:var(--gold)}
+header{background:var(--black);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--gold)}
+.brand{font:30px 'Playfair Display';letter-spacing:3px;color:var(--gold)}
 .brand small{display:block;font:10px 'DM Sans';letter-spacing:3px;color:#ddd;margin-top:3px}
-.status{font-size:11px;color:var(--gold);letter-spacing:2px}
-main{max-width:1350px;margin:auto;padding:35px 5%}
-h1{font:42px 'Playfair Display';margin:0 0 6px}
+.status{font-size:10px;color:var(--gold);letter-spacing:2px}
+main{max-width:1400px;margin:auto;padding:34px 5%}
+h1{font:42px 'Playfair Display';margin:0 0 5px}
+h2{font:28px 'Playfair Display';margin:0 0 7px}
+h3{font-size:12px;letter-spacing:1.3px;margin:0 0 17px}
+p{line-height:1.6}
 .subtitle{color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0;border-bottom:1px solid var(--line);padding-bottom:14px}
-nav button{background:transparent;border:1px solid var(--line);padding:12px 18px;cursor:pointer;font:600 12px 'DM Sans';color:#625d54}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+nav button{background:transparent;border:1px solid var(--line);padding:12px 17px;cursor:pointer;font:600 11px 'DM Sans';color:#625d54}
 nav button.active,nav button:hover{background:var(--black);color:var(--gold);border-color:var(--black)}
-.demo{background:#f3ead6;color:#745b28;padding:12px 16px;font-size:11px;letter-spacing:1px;margin-bottom:25px}
+.demo{background:#f3ead6;color:#745b28;padding:11px 15px;font-size:10px;letter-spacing:1px;margin-bottom:24px}
 .section{display:none}.section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:22px 0}
-.card{background:white;border:1px solid var(--line);padding:22px}
-.label{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
-.value{font:38px 'Playfair Display';margin:10px 0}
-.note{font-size:11px;color:var(--muted)}
-.panel{background:white;border:1px solid var(--line);padding:24px;margin:20px 0}
-h2{font:27px 'Playfair Display';margin:0 0 5px}
-h3{font-size:13px;letter-spacing:1px;margin:0 0 20px}
-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
-th{font-size:10px;color:var(--muted);letter-spacing:1px}
-td,th{padding:15px 10px;border-bottom:1px solid var(--line)}
-.score{font-weight:700}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}
-.bar{height:7px;background:#eee9df;margin-top:8px}.bar span{display:block;height:100%;background:var(--gold)}
-.tilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.tile{background:white;border:1px solid var(--line);padding:25px;min-height:135px}
-.tile b{font:23px 'Playfair Display';display:block;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card,.panel,.tile{background:white;border:1px solid var(--line);padding:21px}
+.label{font-size:9px;letter-spacing:1.4px;color:var(--muted);font-weight:700}
+.value{font:36px 'Playfair Display';margin:10px 0}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.panel{margin:18px 0}
+.panelhead{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:15px}
+.tag{font-size:9px;letter-spacing:1px;padding:6px 9px;background:var(--cream);color:#6d6049;white-space:nowrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.instrument{background:white;border:1px solid var(--line);padding:23px}
+.instrument.pulse{border-top:3px solid var(--green)}
+.instrument.comp{border-top:3px solid var(--gold)}
+.instrument .value{font-size:43px}
+.instrument h3{margin:10px 0 5px}
+.metricrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.good{color:var(--green)}.watch{color:var(--yellow)}.risk{color:var(--red)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+th{font-size:9px;color:var(--muted);letter-spacing:1px}
+td,th{padding:13px 9px;border-bottom:1px solid var(--line)}
+.score{font-weight:700}
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.chart text{font:10px 'DM Sans';fill:#817d75}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.tilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile b{font:22px 'Playfair Display';display:block;margin:9px 0}
+.action{border-left:3px solid var(--gold);padding:12px 15px;background:#faf8f2;margin:10px 0;font-size:12px;line-height:1.6}
 footer{padding:25px 5%;border-top:1px solid var(--line);font-size:10px;letter-spacing:2px;color:var(--muted)}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.tilegrid{grid-template-columns:1fr}h1{font-size:32px}main{padding:25px 4%}header{padding:20px 4%}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}h1{font-size:32px}main{padding:25px 4%}header{padding:18px 4%}}
+@media(max-width:480px){.grid,.grid.two,.tilegrid{grid-template-columns:1fr}.panelhead{display:block}}
 </style>
 </head>
 <body>
 <header>
  <div class="brand">ROSC<small>WORKFORCE INTELLIGENCE</small></div>
- <div class="status">FOUNDERS PORTAL · PREVIEW</div>
+ <div class="status">FOUNDERS PORTAL · PRODUCT PREVIEW</div>
 </header>
 <main>
  <h1>Preserve the Provider.</h1>
- <div class="subtitle">Workforce intelligence. Clinician wellbeing. Organizational insight.</div>
+ <div class="subtitle">Measure workforce health. Identify organizational risk. Inform action.</div>
  <nav>
-  <button class="active" onclick="show('overview',this)">01 · OVERVIEW</button>
-  <button onclick="show('facility',this)">02 · FACILITIES</button>
-  <button onclick="show('national',this)">03 · NATIONAL</button>
-  <button onclick="show('reports',this)">04 · REPORTING</button>
+  <button class="active" onclick="show('overview',this)">01 · EXECUTIVE OVERVIEW</button>
+  <button onclick="show('facility',this)">02 · FACILITY INTELLIGENCE</button>
+  <button onclick="show('national',this)">03 · NATIONAL BENCHMARKING</button>
+  <button onclick="show('reports',this)">04 · REPORTING CENTER</button>
  </nav>
- <div class="demo">DEMO PREVIEW · Illustrative figures only. Not live clinician or facility data.</div>
+ <div class="demo">ILLUSTRATIVE DEMO DATA · NOT LIVE FACILITY RESULTS OR CUSTOMER BENCHMARKS</div>
 
  <section id="overview" class="section active">
   <h2>Executive Overview</h2>
-  <p class="subtitle">A high-level view of workforce health across the ROSC network.</p>
+  <p class="subtitle">A unified view of chronic workforce conditions and current clinician sentiment.</p>
+
   <div class="grid">
-   <div class="card"><div class="label">FACILITIES</div><div class="value">12</div><div class="note">Illustrative network</div></div>
-   <div class="card"><div class="label">PULSE SCORE</div><div class="value green">78.4</div><div class="note">Person-weighted index</div></div>
-   <div class="card"><div class="label">PARTICIPATION</div><div class="value">64%</div><div class="note">Eligible workforce</div></div>
-   <div class="card"><div class="label">ACTIVE ALERTS</div><div class="value red">3</div><div class="note">Require review</div></div>
+   <div class="card"><div class="label">FACILITIES MONITORED</div><div class="value">12</div><div class="note">Illustrative network</div></div>
+   <div class="card"><div class="label">PULSE PARTICIPATION</div><div class="value">64%</div><div class="note">Eligible workforce · illustrative</div></div>
+   <div class="card"><div class="label">UNITS REQUIRING REVIEW</div><div class="value risk">3</div><div class="note">Illustrative risk signals</div></div>
+   <div class="card"><div class="label">REPORTING COVERAGE</div><div class="value">46</div><div class="note">Illustrative clinical units</div></div>
   </div>
+
+  <div class="split">
+   <div class="instrument pulse">
+    <div class="label">CURRENT WORKFORCE CONDITIONS</div>
+    <div class="value good">78.4</div>
+    <h3>PULSE WORKFORCE CHECK-IN</h3>
+    <div class="note">Recurring measurement of current clinician sentiment and workforce conditions.</div>
+    <div class="metricrow"><span>Measurement cadence</span><b>Ongoing</b></div>
+    <div class="metricrow"><span>Trend view</span><b>Weekly</b></div>
+    <div class="metricrow"><span>Participation</span><b>64%</b></div>
+   </div>
+   <div class="instrument comp">
+    <div class="label">CHRONIC WORKFORCE CONDITIONS</div>
+    <div class="value watch">72.0</div>
+    <h3>COMPREHENSIVE WORKFORCE ASSESSMENT</h3>
+    <div class="note">Deeper assessment of underlying organizational and workforce conditions.</div>
+    <div class="metricrow"><span>Measurement cadence</span><b>Semiannual</b></div>
+    <div class="metricrow"><span>Assessment cycle</span><b>Every 6 months</b></div>
+    <div class="metricrow"><span>Domains assessed</span><b>6</b></div>
+   </div>
+  </div>
+
   <div class="panel">
-   <h3>WORKFORCE HEALTH SNAPSHOT</h3>
-   <table><tr><th>INDICATOR</th><th>STATUS</th><th>INDEX</th></tr>
-   <tr><td>Workload</td><td class="yellow">Needs attention</td><td>62</td></tr>
-   <tr><td>Leadership</td><td class="green">Healthy</td><td>81</td></tr>
-   <tr><td>Workplace Culture</td><td class="green">Healthy</td><td>84</td></tr>
-   <tr><td>Retention</td><td class="yellow">Monitor</td><td>69</td></tr></table>
+   <h3>TWO INSTRUMENTS · ONE WORKFORCE INTELLIGENCE PICTURE</h3>
+   <p class="subtitle">ROSC keeps the measurements distinct while helping leadership interpret them together. Pulse identifies movement in current conditions. Comprehensive identifies deeper, persistent organizational issues.</p>
+   <div class="action"><b>Leadership question:</b> Are current workforce conditions changing, and do deeper organizational issues help explain what leadership is seeing?</div>
+   <div class="note">Scores are separate measures. They are not averaged, subtracted, or treated as interchangeable.</div>
+  </div>
+
+  <div class="panel">
+   <div class="panelhead"><div><h3>PULSE · CURRENT CONDITIONS TREND</h3><div class="note">Illustrative weekly scores · higher scores indicate healthier conditions</div></div><span class="tag">ONGOING</span></div>
+   <svg class="chart" viewBox="0 0 700 220" role="img" aria-label="Illustrative weekly Pulse trend">
+    <g stroke="#e6e1d7" stroke-width="1"><path d="M45 25H680 M45 70H680 M45 115H680 M45 160H680"/></g>
+    <g><text x="8" y="29">100</text><text x="15" y="74">80</text><text x="15" y="119">60</text><text x="15" y="164">40</text></g>
+    <path d="M55 115 L150 105 L245 110 L340 88 L435 95 L530 72 L625 64" fill="none" stroke="#39785a" stroke-width="3"/>
+    <g fill="#39785a"><circle cx="55" cy="115" r="4"/><circle cx="150" cy="105" r="4"/><circle cx="245" cy="110" r="4"/><circle cx="340" cy="88" r="4"/><circle cx="435" cy="95" r="4"/><circle cx="530" cy="72" r="4"/><circle cx="625" cy="64" r="4"/></g>
+    <g><text x="43" y="190">Wk 1</text><text x="138" y="190">Wk 2</text><text x="233" y="190">Wk 3</text><text x="328" y="190">Wk 4</text><text x="423" y="190">Wk 5</text><text x="518" y="190">Wk 6</text><text x="613" y="190">Wk 7</text></g>
+   </svg>
+   <div class="legend"><span><i class="dot" style="background:#39785a"></i>Pulse score</span><span>Illustrative trend only</span></div>
+  </div>
+
+  <div class="panel">
+   <div class="panelhead"><div><h3>COMPREHENSIVE · CHRONIC CONDITIONS TREND</h3><div class="note">Illustrative semiannual assessments</div></div><span class="tag">EVERY 6 MONTHS</span></div>
+   <svg class="chart" viewBox="0 0 700 190" role="img" aria-label="Illustrative semiannual Comprehensive trend">
+    <g stroke="#e6e1d7"><path d="M45 25H680 M45 70H680 M45 115H680 M45 150H680"/></g>
+    <g><text x="8" y="29">100</text><text x="15" y="74">80</text><text x="15" y="119">60</text><text x="15" y="154">40</text></g>
+    <path d="M100 105 L300 95 L500 80" fill="none" stroke="#c5a45b" stroke-width="3"/>
+    <g fill="#c5a45b"><circle cx="100" cy="105" r="5"/><circle cx="300" cy="95" r="5"/><circle cx="500" cy="80" r="5"/></g>
+    <g><text x="80" y="178">H1</text><text x="280" y="178">H2</text><text x="480" y="178">H3</text></g>
+   </svg>
+   <div class="legend"><span><i class="dot" style="background:#c5a45b"></i>Comprehensive score</span><span>Illustrative assessment cycles</span></div>
+  </div>
+
+  <div class="panel">
+   <h3>EXECUTIVE ATTENTION AREAS</h3>
+   <table>
+    <tr><th>DOMAIN</th><th>ILLUSTRATIVE STATUS</th><th>LEADERSHIP FOCUS</th></tr>
+    <tr><td>Workload</td><td class="risk">Priority review</td><td>Staffing and workload sustainability</td></tr>
+    <tr><td>Control</td><td class="watch">Monitor</td><td>Clinician autonomy and input</td></tr>
+    <tr><td>Leadership</td><td class="good">Positive signal</td><td>Maintain leadership practices</td></tr>
+    <tr><td>Growth</td><td class="watch">Monitor</td><td>Development and advancement</td></tr>
+    <tr><td>Culture</td><td class="good">Positive signal</td><td>Preserve team environment</td></tr>
+    <tr><td>Retention</td><td class="risk">Priority review</td><td>Understand intent to remain</td></tr>
+   </table>
   </div>
  </section>
 
  <section id="facility" class="section">
   <h2>Facility Intelligence</h2>
-  <p class="subtitle">Drill into facility, unit, role, participation and workforce trends.</p>
-  <div class="panel">
-   <h3>UNIT PULSE SCORECARDS</h3>
-   <table><tr><th>FACILITY / UNIT</th><th>PULSE</th><th>PARTICIPATION</th><th>TREND</th></tr>
-   <tr><td>Facility A · Emergency</td><td class="green score">82</td><td>71%</td><td class="green">↑ 4.2</td></tr>
-   <tr><td>Facility A · ICU</td><td class="yellow score">68</td><td>63%</td><td class="red">↓ 3.1</td></tr>
-   <tr><td>Facility B · Operating Room</td><td class="green score">79</td><td>66%</td><td class="green">↑ 2.4</td></tr>
-   <tr><td>Facility B · Medical</td><td class="red score">51</td><td>48%</td><td class="red">↓ 6.0</td></tr></table>
-   <p class="note">Illustrative scores. Actual subgroup results require minimum n=5.</p>
+  <p class="subtitle">Move from enterprise-level signals to facility and clinical-unit insight.</p>
+  <div class="grid two">
+   <div class="card"><div class="label">FACILITY VIEW</div><div class="value">By location</div><div class="note">Identify patterns across hospitals and care sites.</div></div>
+   <div class="card"><div class="label">UNIT VIEW</div><div class="value">By service</div><div class="note">Explore ED, ICU, OR, inpatient and other eligible units.</div></div>
   </div>
   <div class="panel">
-   <h3>WORKFORCE DOMAINS</h3>
-   <div class="label">WORKLOAD</div><div class="bar"><span style="width:62%"></span></div>
-   <div class="label" style="margin-top:16px">CONTROL</div><div class="bar"><span style="width:76%"></span></div>
-   <div class="label" style="margin-top:16px">LEADERSHIP</div><div class="bar"><span style="width:81%"></span></div>
-   <div class="label" style="margin-top:16px">GROWTH</div><div class="bar"><span style="width:73%"></span></div>
-   <div class="label" style="margin-top:16px">CULTURE</div><div class="bar"><span style="width:84%"></span></div>
-   <div class="label" style="margin-top:16px">RETENTION</div><div class="bar"><span style="width:69%"></span></div>
+   <h3>UNIT-LEVEL PULSE INTELLIGENCE</h3>
+   <table>
+    <tr><th>FACILITY / UNIT</th><th>PULSE</th><th>PARTICIPATION</th><th>TREND</th><th>STATUS</th></tr>
+    <tr><td>Facility A · Emergency</td><td class="score">82</td><td>71%</td><td class="good">Improving</td><td class="good">Healthy</td></tr>
+    <tr><td>Facility A · ICU</td><td class="score">68</td><td>63%</td><td class="risk">Declining</td><td class="watch">Monitor</td></tr>
+    <tr><td>Facility B · Operating Room</td><td class="score">79</td><td>66%</td><td class="good">Improving</td><td class="good">Healthy</td></tr>
+    <tr><td>Facility B · Medical</td><td class="score">51</td><td>48%</td><td class="risk">Declining</td><td class="risk">Priority review</td></tr>
+   </table>
+   <p class="note">Illustrative data. Subgroup reporting is subject to minimum cell size and suppression rules.</p>
+  </div>
+  <div class="panel">
+   <h3>COMPREHENSIVE DOMAIN INTELLIGENCE</h3>
+   <p class="subtitle">Semiannual assessment of the underlying conditions influencing workforce health.</p>
+   <div class="metricrow"><span>Workload</span><b>62 · Review</b></div>
+   <div class="metricrow"><span>Control</span><b>76 · Monitor</b></div>
+   <div class="metricrow"><span>Leadership</span><b>81 · Positive</b></div>
+   <div class="metricrow"><span>Growth</span><b>73 · Monitor</b></div>
+   <div class="metricrow"><span>Culture</span><b>84 · Positive</b></div>
+   <div class="metricrow"><span>Retention</span><b>69 · Review</b></div>
+  </div>
+  <div class="panel">
+   <h3>FROM SIGNAL TO ACTION</h3>
+   <div class="action"><b>Identify:</b> Detect changes in current workforce sentiment through Pulse.</div>
+   <div class="action"><b>Understand:</b> Examine chronic organizational conditions through Comprehensive.</div>
+   <div class="action"><b>Prioritize:</b> Direct leadership attention toward eligible groups and areas requiring review.</div>
+   <div class="action"><b>Monitor:</b> Track subsequent workforce measurements over time.</div>
   </div>
  </section>
 
  <section id="national" class="section">
   <h2>National Benchmarking</h2>
-  <p class="subtitle">A de-identified national workforce intelligence database.</p>
+  <p class="subtitle">A future national, de-identified workforce intelligence resource.</p>
+  <div class="demo">DEVELOPING CAPABILITY · NO LIVE NATIONAL BENCHMARKS ARE REPRESENTED HERE</div>
   <div class="grid">
-   <div class="card"><div class="label">CONTRIBUTING FACILITIES</div><div class="value">12</div></div>
-   <div class="card"><div class="label">UNITS REPRESENTED</div><div class="value">46</div></div>
-   <div class="card"><div class="label">PULSE RESPONSES</div><div class="value">4,820</div></div>
-   <div class="card"><div class="label">BENCHMARK STATUS</div><div class="value" style="font-size:25px">Building</div></div>
+   <div class="card"><div class="label">CONTRIBUTING FACILITIES</div><div class="value">Building</div><div class="note">Network participation</div></div>
+   <div class="card"><div class="label">CLINICAL UNITS</div><div class="value">Building</div><div class="note">Eligible unit coverage</div></div>
+   <div class="card"><div class="label">PULSE DATA</div><div class="value">Building</div><div class="note">Recurring measurements</div></div>
+   <div class="card"><div class="label">COMPREHENSIVE DATA</div><div class="value">Building</div><div class="note">Semiannual assessments</div></div>
   </div>
   <div class="panel">
    <h3>BENCHMARKING FRAMEWORK</h3>
    <div class="tilegrid">
-    <div class="tile"><div class="label">BY FACILITY TYPE</div><b>Academic · Community · Specialty</b><span class="note">Compare like organizations.</span></div>
-    <div class="tile"><div class="label">BY CLINICAL UNIT</div><b>ED · ICU · OR · Inpatient</b><span class="note">Compare similar care environments.</span></div>
-    <div class="tile"><div class="label">BY CLINICIAN ROLE</div><b>RN · APP · Physician · Other</b><span class="note">Eligible groups only; minimum n=5.</span></div>
-    <div class="tile"><div class="label">OVER TIME</div><b>Trends and movement</b><span class="note">Track workforce conditions over time.</span></div>
+    <div class="tile"><div class="label">FACILITY TYPE</div><b>Academic · Community · Specialty</b><span class="note">Compare similar organizations when sufficient data exists.</span></div>
+    <div class="tile"><div class="label">CLINICAL ENVIRONMENT</div><b>ED · ICU · OR · Inpatient</b><span class="note">Understand differences across care settings.</span></div>
+    <div class="tile"><div class="label">CLINICIAN ROLE</div><b>RN · APP · Physician · Other</b><span class="note">Eligible groups only; minimum n=5.</span></div>
+    <div class="tile"><div class="label">TIME</div><b>Current and chronic trends</b><span class="note">Keep Pulse and Comprehensive benchmark series separate.</span></div>
    </div>
+  </div>
+  <div class="panel">
+   <h3>DATA TRUST PRINCIPLES</h3>
+   <p class="subtitle">De-identification · Aggregate reporting · Minimum subgroup size of five · Small-cell suppression · Facility isolation · Separate measurement series.</p>
   </div>
  </section>
 
  <section id="reports" class="section">
   <h2>Reporting Center</h2>
-  <p class="subtitle">Turn workforce signals into clear leadership decisions.</p>
+  <p class="subtitle">Turn workforce intelligence into executive-ready reporting and organizational action.</p>
   <div class="tilegrid">
-   <div class="tile"><div class="label">01 · EXECUTIVE REPORT</div><b>Leadership Summary</b><span class="note">Organization-wide workforce health and key signals.</span></div>
-   <div class="tile"><div class="label">02 · FACILITY REPORT</div><b>Facility Intelligence</b><span class="note">Unit trends, participation and role-level findings.</span></div>
-   <div class="tile"><div class="label">03 · BENCHMARK REPORT</div><b>National Comparison</b><span class="note">Compare eligible groups against de-identified benchmarks.</span></div>
-   <div class="tile"><div class="label">04 · COMPREHENSIVE SURVEY</div><b>Workforce Assessment</b><span class="note">Domain scores and severity indicators, separate from Pulse.</span></div>
+   <div class="tile"><div class="label">01 · ENTERPRISE</div><b>Executive Workforce Report</b><span class="note">Organization-wide workforce signals, participation and areas requiring attention.</span></div>
+   <div class="tile"><div class="label">02 · FACILITY</div><b>Facility Intelligence Report</b><span class="note">Facility and unit-level Pulse trends and eligible Comprehensive findings.</span></div>
+   <div class="tile"><div class="label">03 · CURRENT CONDITIONS</div><b>Pulse Trend Report</b><span class="note">Recurring workforce sentiment and movement over time.</span></div>
+   <div class="tile"><div class="label">04 · CHRONIC CONDITIONS</div><b>Comprehensive Assessment Report</b><span class="note">Semiannual domain findings and organizational risk indicators.</span></div>
+   <div class="tile"><div class="label">05 · NATIONAL</div><b>Benchmarking Report</b><span class="note">Eligible comparisons against de-identified national reference groups as available.</span></div>
+   <div class="tile"><div class="label">06 · LEADERSHIP</div><b>Priority Action Summary</b><span class="note">Areas for leadership review and follow-up measurement.</span></div>
   </div>
   <div class="panel">
-   <h3>REPORTING PRINCIPLES</h3>
-   <p class="subtitle">Aggregate reporting only · Minimum subgroup size of five · Suppression of small groups · Pulse and Comprehensive results remain distinct.</p>
+   <h3>REPORTING GOVERNANCE</h3>
+   <p class="subtitle">Aggregate reporting only · Minimum subgroup size of five · Small-cell suppression · No individual clinician reporting · Pulse and Comprehensive results remain separate.</p>
+  </div>
+  <div class="panel">
+   <h3>PRODUCT ROADMAP</h3>
+   <div class="metricrow"><span>1. Survey collection and scoring</span><b class="good">Established foundation</b></div>
+   <div class="metricrow"><span>2. Secure facility dashboards</span><b class="watch">In development</b></div>
+   <div class="metricrow"><span>3. Executive reporting</span><b class="watch">In development</b></div>
+   <div class="metricrow"><span>4. National benchmarking</span><b>Future capability</b></div>
   </div>
  </section>
 </main>
